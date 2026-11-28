@@ -38,5 +38,5 @@ jobs:
       - name: Run full unit, bridge, and daemon E2E tests
         shell: bash
         run: |
-          PY_BIN="$(command -v python3 || command -v python)"
+          PY_BIN="$(python3 -c 'import sys; print(sys.executable)' 2>/dev/null || python -c 'import sys; print(sys.executable)')"
           COLAB_WATCH_TEST_PYTHON="$PY_BIN" node --test test/colab-watch.test.mjs

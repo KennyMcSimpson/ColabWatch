@@ -56,7 +56,7 @@ function findTestPython() {
       encoding: 'utf8',
     });
     if (res.status === 0 && (res.stdout || '').trim()) {
-      return cand;
+      return (res.stdout || '').trim();
     }
   }
   return null;
