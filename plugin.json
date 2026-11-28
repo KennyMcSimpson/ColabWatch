@@ -1,0 +1,16 @@
+{
+  "name": "colab-watch",
+  "displayName": "ColabWatch",
+  "version": "0.1.0",
+  "description": "Priority-queue watcher for official Google Colab runtimes: rejects silent GPU downgrades immediately, guards Compute Units, registers ready sessions for colab-cli, and alerts on handover.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/colab-watch start --gpus G4,A100,L4 --session pro6000",
+    "/colab-watch status",
+    "/colab-watch probe"
+  ],
+  "author": "KennyMcSimpson",
+  "homepage": "https://github.com/KennyMcSimpson/ColabWatch#readme",
+  "repository": "https://github.com/KennyMcSimpson/ColabWatch",
+  "disabled": false
+}

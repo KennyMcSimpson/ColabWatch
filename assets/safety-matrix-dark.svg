@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" role="img" aria-label="Naive colab new Loop vs ColabWatch Safety Comparison (Dark)">
+  <rect x="1" y="1" width="1118" height="338" rx="16" fill="#0B0D12" stroke="#232938" stroke-width="1.5"/>
+
+  <text x="36" y="42" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="700">Why Not Just Loop `colab new --gpu G4`?</text>
+  <text x="36" y="64" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">Real failure modes observed in unattended Colab allocation loops and how ColabWatch closes each one</text>
+
+  <!-- Left Panel: Naive Loop -->
+  <rect x="36" y="88" width="510" height="220" rx="12" fill="#171216" stroke="#7F1D1D" stroke-width="1.5"/>
+  <rect x="54" y="104" width="174" height="24" rx="6" fill="#3B151A"/>
+  <text x="141" y="120" text-anchor="middle" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">NAIVE SHELL LOOP</text>
+
+  <text x="54" y="152" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">✕ Silent downgrade writes wrong GPU</text>
+  <text x="70" y="170" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">colab new ignores granted accelerator, writes "G4" for a T4 VM &amp; burns CU.</text>
+
+  <text x="54" y="198" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">✕ Interactive OAuth hangs forever</text>
+  <text x="70" y="216" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">Expired keyring falls into input("Enter authorization code:") blocking agents.</text>
+
+  <text x="54" y="244" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">✕ Orphan VMs &amp; rate-limit hammering</text>
+  <text x="70" y="262" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">Double starts race, 429s keep firing, and post-assign crashes leave live VMs.</text>
+
+  <text x="54" y="290" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">✕ Unbounded logs &amp; leaked tokens</text>
+
+  <!-- Right Panel: ColabWatch -->
+  <rect x="574" y="88" width="510" height="220" rx="12" fill="#101B16" stroke="#15803D" stroke-width="1.5"/>
+  <rect x="592" y="104" width="174" height="24" rx="6" fill="#143325"/>
+  <text x="679" y="120" text-anchor="middle" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">COLABWATCH ENGINE</text>
+
+  <text x="592" y="152" fill="#86EFAC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">✓ Real hardware check + instant unassign()</text>
+  <text x="608" y="170" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">Checks PostAssignmentResponse &amp; list_assignments(); zero sessions.json pollution.</text>
+
+  <text x="592" y="198" fill="#86EFAC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">✓ Strictly non-interactive keyring auth</text>
+  <text x="608" y="216" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">Silent token refresh; emits BLOCKED_AUTH + Toast immediately if re-auth needed.</text>
+
+  <text x="592" y="244" fill="#86EFAC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">✓ Singleton locks, backoff &amp; circuit breakers</text>
+  <text x="608" y="262" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">Kernel openSync('wx') locks, &gt;=15s jitter, 429 3x trip, orphan-safe error recovery.</text>
+
+  <text x="592" y="290" fill="#86EFAC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">✓ 2-slot bounded logs + full secret redaction</text>
+</svg>

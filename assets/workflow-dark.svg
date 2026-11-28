@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" role="img" aria-label="ColabWatch Priority-Queue Acquisition and Handover Pipeline (Dark)">
+  <defs>
+    <linearGradient id="bg-dark" x1="0" y1="0" x2="1120" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0D12"/>
+      <stop offset="100%" stop-color="#11151E"/>
+    </linearGradient>
+    <linearGradient id="accent-amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22C55E"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1118" height="418" rx="16" fill="url(#bg-dark)" stroke="#232938" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">ColabWatch Runtime Pipeline — Zero Idle Overhead, Zero Silent Downgrades</text>
+  <text x="36" y="64" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">Official google-colab-cli API only · Zero browser clicks · Zero MCP/Hook token tax · Mode-A safe handover</text>
+
+  <!-- Stage 1 -->
+  <rect x="36" y="92" width="236" height="224" rx="12" fill="#151923" stroke="#2D3548" stroke-width="1.5"/>
+  <rect x="52" y="108" width="76" height="22" rx="6" fill="#1E293B"/>
+  <text x="90" y="123" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">STAGE 01</text>
+  <text x="52" y="154" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">Preflight &amp; Guards</text>
+  <text x="52" y="174" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">0 Compute Units consumed</text>
+  <line x1="52" y1="188" x2="256" y2="188" stroke="#232938" stroke-width="1"/>
+  <text x="52" y="210" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Singleton start.lock + daemon.lock</text>
+  <text x="52" y="233" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Non-interactive keyring OAuth check</text>
+  <text x="52" y="256" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Block if active GPU already exists</text>
+  <text x="52" y="279" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Enforce --min-cu safety floor</text>
+  <text x="52" y="302" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Filter via account eligibleGpus</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="272" y1="204" x2="304" y2="204" stroke="#64748B" stroke-width="2" marker-end="url(#arrow-dark)"/>
+
+  <!-- Stage 2 -->
+  <rect x="308" y="92" width="236" height="224" rx="12" fill="#151923" stroke="#2D3548" stroke-width="1.5"/>
+  <rect x="324" y="108" width="76" height="22" rx="6" fill="#2A1E0F"/>
+  <text x="362" y="123" text-anchor="middle" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">STAGE 02</text>
+  <text x="324" y="154" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">Polite Priority Queue</text>
+  <text x="324" y="174" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">G4 &gt; A100 &gt; L4 (or --hold-top)</text>
+  <line x1="324" y1="188" x2="528" y2="188" stroke="#232938" stroke-width="1"/>
+  <text x="324" y="210" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Hard min 15s interval + ±20% jitter</text>
+  <text x="324" y="233" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Optional --hold-top progressive tiers</text>
+  <text x="324" y="256" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• 412 capacity wait; 5xx exp backoff</text>
+  <text x="324" y="279" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• 429 cooldown (&gt;=300s), 3x trip stop</text>
+  <text x="324" y="302" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Hard stop on Auth / CAPTCHA</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="544" y1="204" x2="576" y2="204" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Stage 3 -->
+  <rect x="580" y="92" width="236" height="224" rx="12" fill="#18171F" stroke="#F59E0B" stroke-width="1.5"/>
+  <rect x="596" y="108" width="76" height="22" rx="6" fill="#3B1D0D"/>
+  <text x="634" y="123" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">STAGE 03</text>
+  <text x="596" y="154" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">Downgrade Shield</text>
+  <text x="596" y="174" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Verify granted == requested</text>
+  <line x1="596" y1="188" x2="800" y2="188" stroke="#33261A" stroke-width="1"/>
+  <text x="596" y="210" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Calls colab_cli.client.Client directly</text>
+  <text x="596" y="233" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Inspects real granted accelerator</text>
+  <text x="596" y="256" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Mismatch (G4 → T4): unassign() now</text>
+  <text x="596" y="279" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Zero pollution of sessions.json</text>
+  <text x="596" y="302" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Guards orphan VM on any error</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="816" y1="204" x2="848" y2="204" stroke="#22C55E" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Stage 4 -->
+  <rect x="852" y="92" width="232" height="224" rx="12" fill="#121D19" stroke="#22C55E" stroke-width="1.5"/>
+  <rect x="868" y="108" width="76" height="22" rx="6" fill="#143325"/>
+  <text x="906" y="123" text-anchor="middle" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">STAGE 04</text>
+  <text x="868" y="154" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">Mode-A Handover</text>
+  <text x="868" y="174" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Ready for colab exec / URL</text>
+  <line x1="868" y1="188" x2="1068" y2="188" stroke="#1E3A2C" stroke-width="1"/>
+  <text x="868" y="210" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Atomic StateStore add (filelock)</text>
+  <text x="868" y="233" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Persist state before desktop Toast</text>
+  <text x="868" y="256" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Emit offline browser connectUrl</text>
+  <text x="868" y="279" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Default 0m auto-release (no kill)</text>
+  <text x="868" y="302" fill="#E2E8F0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">• Optional opt-in idle CU guard</text>
+
+  <!-- Retry loop arrow from Stage 3 back to Stage 2 -->
+  <path d="M 698 316 L 698 350 L 426 350 L 426 320" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow-amber)"/>
+  <rect x="468" y="337" width="188" height="24" rx="12" fill="#2A1E0F" stroke="#F59E0B" stroke-width="1"/>
+  <text x="562" y="353" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Downgraded → Unassigned → Retry</text>
+
+  <!-- Footer Strip -->
+  <rect x="36" y="376" width="1048" height="28" rx="8" fill="#151923" stroke="#232938" stroke-width="1"/>
+  <text x="560" y="394" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">Zero JS deps · Zero shell execution (shell: false) · Zero deletion APIs · Full token/Cookie redaction · Pure-copy AG plugin</text>
+</svg>

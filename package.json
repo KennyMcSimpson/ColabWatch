@@ -1,0 +1,39 @@
+{
+  "name": "colab-watch",
+  "version": "0.1.0",
+  "description": "Zero-daemon Antigravity skill and polite priority-queue watcher for official Google Colab CLI runtimes with silent-downgrade rejection and Mode-A handover notifications.",
+  "type": "module",
+  "license": "MIT",
+  "author": "KennyMcSimpson",
+  "homepage": "https://github.com/KennyMcSimpson/ColabWatch#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KennyMcSimpson/ColabWatch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KennyMcSimpson/ColabWatch/issues"
+  },
+  "keywords": [
+    "google-colab",
+    "colab-cli",
+    "gpu",
+    "antigravity",
+    "plugin",
+    "skill",
+    "watcher",
+    "cli",
+    "zero-dependency"
+  ],
+  "bin": {
+    "colab-watch": "./bin/colab-watch.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "scan": "node scripts/public-scan.mjs",
+    "test": "node --test test/colab-watch.test.mjs",
+    "check": "node scripts/public-scan.mjs && node --test test/colab-watch.test.mjs",
+    "doctor": "node bin/colab-watch.mjs doctor --json"
+  }
+}

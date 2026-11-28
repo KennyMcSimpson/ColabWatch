@@ -1,0 +1,7 @@
+.local-config.json
+.local-data/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
